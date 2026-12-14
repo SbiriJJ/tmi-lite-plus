@@ -1,9 +1,9 @@
 # TMI Lite+ for AI agents — User Guide
 
-Version 2.7  
-Stable build: 2.7.9824.39087 — 24 November 2026  
-2.x Rolling build: 2.6.9820.29566 — 20 November 2026  
-Codex CLI used for development: 0.172.0
+Version 2.8  
+Stable build: 2.8.9844.36910 — 14 December 2026  
+2.x Rolling build: 2.7.9832.23393 — 2 December 2026  
+Codex CLI used for development: 0.177.4
 
 TMI Lite+ is a lightweight independent Windows client for Codex CLI. It does
 not provide an AI model, account or subscription. It is hobby-developed and
@@ -15,7 +15,7 @@ the user's discretion and risk. Read the supplied EULA and notices.
 Extract the complete Win64 package into a writable directory. Keep
 `TMILitePlus.exe`, `TMIHost.exe`, `TMIDesktop.exe`,
 `TMIMaintenance.exe`, documentation and viewer assets together.
-All four executables must be from the same bundle. Version 2.7 uses local IPC
+All four executables must be from the same bundle. Version 2.8 uses local IPC
 protocol 18; update the runtime executables together, not one binary at a time.
 Start `TMILitePlus.exe`; it starts/connects to the resident host as needed.
 Accept the versioned EULA when requested. Acceptance stores its version and
@@ -207,8 +207,9 @@ turn. TMI does not expose/override Codex's experimental `instant_interrupt`.
 In CLI 0.163.0 that feature is enabled by default but remains experimental;
 Code Mode interruption is stable and enabled. Effectiveness is determined by
 Codex and its current operation, not by an extra TMI interrupt command.
-While the context is being compacted, Steer is unavailable and the draft is
-retained; wait until compaction ends. Normal append/queue handling is unchanged.
+During automatic compaction of an active turn you can still try **Steer**.
+Codex decides whether it can accept the input. To request a separate turn
+instead, use **Enqueue**.
 Steer keeps the prompt and attachments visible and locks editing until Codex
 acknowledges the request. If the turn ends first or the request fails, TMI
 unlocks and retains the draft.
@@ -220,7 +221,9 @@ as one edit. Ctrl+Z keeps its native behavior.
 **Enqueue** and **Queue (n)** use the persistent server-owned prompt queue.
 Its panel reads, edits, removes, reorders or starts queued prompts. The next
 prompt has a compact preview. The native queue has no pause control; local
-Schedules, described below, are separate.
+Schedules, described below, are separate. At 100 queued prompts the Enqueue
+button turns red. This warns that Codex may reject the next entry; it does
+not prevent submission. A rejected prompt stays in the editor.
 
 Attachments may be selected with Files or dropped on the prompt.
 If opening a work fails after **New**, the first prompt stays in the editor for
@@ -228,12 +231,10 @@ an explicit retry; TMI does not silently discard or resend it.
 
 **Goal** submits the text currently in the prompt editor as a new active Goal;
 it does not change Append, Steer or Ctrl+Enter into a Goal command. Those actions
-always send ordinary prompts. Goal uses the normal button color and is available
-when no Goal exists or the previous Goal is complete, subject to the usual
-connection and thread requirements. After Codex confirms the Goal, its text
-starts a turn when idle or steers the current turn when work is already running.
-Goal is disabled while a Goal is active, paused or otherwise unresolved. Failed
-Goal submission retains the draft.
+always send ordinary prompts. Goal is available when idle if there is no
+unresolved Goal. Above 4,000 characters, the button turns red and its hint
+warns that Codex may reject the objective. The warning does not block submission.
+TMI starts the turn after confirmation and retains the draft on failure.
 
 The Goal row shows its native state and provides edit, pause/resume and delete
 actions independently of the new-Goal button. Its background is green while
@@ -313,9 +314,10 @@ not selected. If another frontend is working but none is ready, a modal **Close*
 dialog marks deferred switching. Closing it or leaving the frontend cancels the
 wait. No periodic check or new frontend is started.
 
-Task completion, input/permission requests and new errors also request native
-Windows taskbar flashing, including minimized windows. This attention signal
-is independent of Auto switch and never restores a minimized window.
+For a thread with a frontend, task completion, input/permission requests
+and new errors use native Windows taskbar flashing, including minimized
+windows. This attention signal is independent of Auto switch and never
+restores a minimized window or adds a Windows notification.
 
 **Schedules**, beside Goal, manages local scheduled prompts owned by TMI Host.
 It turns green when at least one schedule is active. It opens the schedules
@@ -401,9 +403,10 @@ idle omits the former `[I]` prefix.
 A tray left-click opens/raises a frontend or reattaches a detached work needing
 attention. The tray **Open TMI Lite+** command always opens a new unselected
 frontend. Pending-request menu entries and notifications open their exact
-owning thread. Working/error indicators remain visible even with a frontend
-in the foreground; duplicate attention notifications are avoided for that
-frontend.
+owning thread. TMI Host sends Windows notifications only for detached works:
+new questions, permissions, and successful work completion when no follow-on
+prompt is queued. Working, error and pending-request indicators are unchanged,
+even when a frontend is in the foreground.
 
 ### Response status
 
@@ -422,6 +425,10 @@ The indicators are drawn on the existing tray icon when its state or DPI
 changes. They do not add icons or animations. Different works can keep the
 Working, response-warning and pending-request indicators visible together; a
 local error does not suppress the other indicators either.
+
+Each frontend's taskbar icon shows the same indicators for its own thread
+only. A frontend with an idle thread and no issue or pending request shows the
+plain TMI icon. Taskbar flashing and host tray notifications are unchanged.
 
 Taskbar prefixes distinguish **[Model busy]**, **[Capacity unavailable]**,
 **[Retrying]**, **[Server blocked]** and **[Codex blocked]** from **[E]** for a local
@@ -456,7 +463,17 @@ by an upgrade. Select valid approval and sandbox choices before sending; a
 server-confirmed policy mismatch blocks the prompt rather than changing access
 silently. The unsent draft remains available.
 
-Choices are shown only when offered by Codex. Empty MCP forms do not need
+Yellow buttons identify approval decisions. Activity distinguishes command,
+network, file-change and sandbox permission requests. The thread reviewer
+is the setting reported by Codex, not a guarantee of automatic approval.
+Check the working directory and requested access. In particular, assigning
+a project to a thread started in Documents does not change its working directory.
+
+For MCP tool approvals, **Accept** applies once. Depending on the choices
+Codex offers, **For session** remembers the approval for this session,
+**For this chat** applies to this conversation and **Always allow** saves
+a persistent approval. TMI shows a reviewer if supplied by the request.
+Empty MCP forms do not need
 hand-written JSON. Suggested answers and free text are readable/selectable.
 Closing a frontend does not make a decision. Only one correlated response can
 be sent; uncertain submissions are not resent automatically.
@@ -801,6 +818,7 @@ preferences and application-update commands remain available.
 ### Temporary Sample responses (Codex CLI 0.164+)
 
 **Sample** asks a temporary question using the loaded conversation context.
+When Codex streams the answer, a temporary preview appears as text arrives.
 It requires an idle, persistent main thread with at least one finished,
 failed or interrupted turn, and no attachments. The prompt remains editable
 while Sample runs, but Append and its keyboard shortcut cannot send it.
@@ -843,6 +861,9 @@ their reason in Activity/status without interrupting a streaming message; see
 the response-status indicators above for their distinction from local failures.
 TMI does not add its own retry loop.
 
+In MCP, **Details** reads the selected server. Use **All servers** to load
+the full catalog for diagnostics.
+
 Changed Files remains enabled without sending a prompt, including while
 disconnected. Its context menu starts with Diff, then Open; double-click opens
 the file normally. Changed Files and compact Activity diff markers open the
@@ -851,6 +872,9 @@ task/session/day. Opening it selects the latest edit automatically, including
 all edits with the same timestamp to the second. Select several diffs with
 Ctrl/Shift to view them together. File links support default open, Show in
 Explorer and Download; Download remembers its chosen location.
+Local PDF links with a page number, such as `manual.pdf#page=42`, open
+in the default web browser. Page navigation depends on its PDF viewer.
+Ordinary PDF links use the normal Windows file association.
 **Preview** opens local `.txt` and `.md` files as selectable, copyable text in TMI.
 **Turn Diff**, at the right of Activity, shows Codex's combined diff for the
 latest completed turn when available. Blue file headers separate the files.
@@ -890,12 +914,24 @@ files are reread to reconstruct an old patch, and patch text is not sent back
 to the agent. Bridge file metadata and diffs are not restored on history reload
 or retained by TMI across restarts.
 
+### Reset credits
+
 Context and account limits are native readings. Limits+ keeps additional
 buckets in the hint. Reset-credit count/earliest expiry appear only when supplied;
 **Token** is visible whenever a usable reset credit is available. It uses the
 normal background unless expiry or exhausted limits warrant a warning color.
-Click it to confirm using a credit, including before the limit is exhausted.
-Missing data is not invented. Turn-end summaries distinguish consumed tokens
+Click it to confirm manual use, including before the limit is exhausted.
+In the last hour the button shows minutes remaining, for example **-54m**.
+**In the last minute TMI may spend the credit automatically, without
+a confirmation prompt.** A connected frontend rechecks its expiry first.
+The host allows one attempt across frontends in that imminent-expiry window.
+It rearms after a reported expiry more than an hour away or after a host
+restart. No automatic redemption is guaranteed if TMI is offline or Codex
+cannot confirm the credit. Automatic outcomes appear in Activity.
+
+### Token counts and context
+
+Turn-end summaries distinguish consumed tokens
 from input/output and conversation totals. When reattaching to a running
 turn, TMI restores the known starting count independently of the chat
 replay. If no valid starting count is available, TMI does not estimate the
@@ -1064,20 +1100,19 @@ Codex path and common permission defaults. Frontends submit changes rather than
 rewriting stale values. Model/reasoning and native thread metadata remain
 Codex-owned, not duplicated common defaults.
 
-**Browser Tools** uses optional Playwright MCP with the Microsoft browser
-extension. Install the separate components using the [Browser Tools setup](BROWSER_TOOLS.md).
-Enable it only when needed and explicitly approve the tab you want to share.
+**Browser Tools** uses the optional TMI Browser extension for Chrome. See the
+[Browser Tools setup](BROWSER_TOOLS.md). Share the current tab from the extension
+after opening the thread. It retains the same tab for later prompts.
 This does not change the ChatGPT desktop app or Codex's global configuration.
 TMI Computer Use (`tmi_desktop`), HTML/Mermaid and LaTeX viewers are unaffected.
 
-The main toggle temporarily changes the selected idle thread. TMI reconnects
-only that thread; switching off terminates the Node process it started without
-closing a browser independently opened by the user. The shared Configuration
-setting is the default for new work and is off by default.
+The Browser Tools button is green when the current thread has a shared tab.
+It opens the associations, instructions and manual diagnostics. Release one
+or all tabs without closing the browser or reconnecting a thread.
+The extension does not use Node or Playwright at runtime.
 
 For supported Codex startup, TMI disables the automatic marketplace recommendation
-prefetch. This is separate from **Browser Tools**: it does not disable installed
-browser/plugin tools or change the saved Browser Tools choice.
+prefetch. This is separate from browser tab sharing.
 
 The host owns Codex detection and startup/six-hour version checks, even without
 a frontend. Frontends use its shared cached status; Recheck requests a fresh
@@ -1152,7 +1187,7 @@ Rolling check frequency. TMI offers only the newest eligible bundle when its
 build number is higher than the installed one. A missing rolling build does
 not prevent a stable update. Checks run in the background; installation still
 requires confirmation. The legacy 1.x updater remains separate. The
-[stable 2.7 release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.7)
+[stable 2.8 release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.8)
 provides the full bundle for initial installation.
 
 Downloaded 2.x bundles stage the four

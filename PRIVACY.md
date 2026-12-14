@@ -1,7 +1,7 @@
 # TMI Lite+ Privacy Notice
 
-Version 2.7  
-Last updated: 24 November 2026
+Version 2.8  
+Last updated: 14 December 2026
 
 ## Summary
 
@@ -165,6 +165,12 @@ Commands, MCP servers, network tools, browser tools, package managers, and
 other processes started through Codex CLI may independently read, transmit, or
 store data according to their configuration. The User must review those tools
 before approving them.
+
+The optional Chrome extension communicates with TMI Host through a local
+native connector. Tab titles, origins, authorized search results and content
+requested from a shared tab can enter the Codex conversation. Actions can
+submit data to the website using the user's existing browser session.
+Review the selected thread, shared tab and search permissions before use.
 
 ## Network activity initiated by TMI Lite+
 

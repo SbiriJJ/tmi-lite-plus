@@ -19,24 +19,40 @@ cache writes, output, reasoning tokens and elapsed time. On-demand Usage charts
 and host-owned working-time statistics help compare workflows without claiming
 to calculate subscription billing costs.
 
-Published stable Windows executable version: **2.7.9824.39087** (Release/Win64).
-Independent **2.x Rolling** build: **2.6.9820.29566** (20 November 2026).
-Version 2.7 was developed with Codex CLI **0.172.0**. Compatibility can vary
+Published stable Windows executable version: **2.8.9844.36910** (Release/Win64).
+Independent **2.x Rolling** build: **2.7.9832.23393** (2 December 2026).
+Version 2.8 was developed with Codex CLI **0.177.4**. Compatibility can vary
 by provider, Codex version and Windows sandbox backend.
 
-[![Release 2.x](https://img.shields.io/badge/Release%202.x-2.7-blue?style=flat-square)](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.7)
-[![Rolling 2.x](https://img.shields.io/badge/Rolling%202.x-2.6.9820.29566-orange?style=flat-square)](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/rolling-2)
+[![Release 2.x](https://img.shields.io/badge/Release%202.x-2.8-blue?style=flat-square)](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.8)
+[![Rolling 2.x](https://img.shields.io/badge/Rolling%202.x-2.7.9832.23393-orange?style=flat-square)](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/rolling-2)
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=flat-square)](#requirements)
-[![Codex CLI](https://img.shields.io/badge/Codex%20CLI-0.172-6f42c1?style=flat-square)](https://developers.openai.com/codex/)
+[![Codex CLI](https://img.shields.io/badge/Codex%20CLI-0.177.4-6f42c1?style=flat-square)](https://developers.openai.com/codex/)
 [![Downloads](https://img.shields.io/github/downloads/SbiriJJ/tmi-lite-plus/total?style=flat-square&color=brightgreen)](https://github.com/SbiriJJ/tmi-lite-plus/releases)
 [![License](https://img.shields.io/badge/license-Custom%20EULA-lightgrey?style=flat-square)](EULA.md)
 [![Status](https://img.shields.io/badge/status-unofficial-orange?style=flat-square)](LEGAL_NOTICE.md)
 
+## What's new in stable 2.8
+
+- **[TMI Browser for Chrome](BROWSER_TOOLS.md)** replaces the Playwright toggle.
+  Share a tab from your existing Chrome profile with a specific thread.
+  The optional extension and Windows connector need neither Node.js nor Playwright.
+- **Approvals:** yellow decision buttons make pending requests easier to spot.
+  Review the requested access and choose **For session** or **For this chat**
+  when Codex offers that scope.
+- **Thread controls:** New can create a project with an explicit working directory.
+  Steer can reach Codex during automatic compaction. Goal and Enqueue warn
+  about likely limits without discarding the prompt.
+- **Account reset credits:** the Token button counts down during the final hour.
+  In the last minute, TMI automatically requests redemption of the expiring
+  credit after rechecking its expiry. [Details](USER_GUIDE.md#reset-credits).
+- **Feedback:** per-window taskbar indicators, Windows notifications for
+  detached work, progressive Sample previews and PDF links to specific pages.
+
 ## What's new in stable 2.7
 
-- **Optional Browser Tools with Playwright:** connect to a tab in your already
-  open browser after approving it. The per-thread toggle unloads its Node
-  process when turned off. See [Browser Tools setup](BROWSER_TOOLS.md).
+- **Browser Tools in 2.7** used Playwright. For 2.8 use the optional Chrome
+  add-on described above.
 - **Fast and Ultrafast:** separate buttons choose one speed at a time, only
   when offered by Codex for the current model and account. Click the active
   speed again to return to Standard.
@@ -262,8 +278,9 @@ Version 2.2 also retains these stable 2.1 improvements:
 - **Agent snapshots while working:** inspect an agent's conversation through
   its parent's process without resuming it or changing the parent writer.
 
-The [stable 2.7 release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.7)
-provides the Win64 bundle and a separate Windows ZIP for both Remote editions.
+The [stable 2.8 release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.8)
+provides the Win64 application bundle and two optional downloads:
+Browser Tools for Chrome and a Windows ZIP for both Remote editions.
 Copy the selected Remote EXE to the target manually and keep its existing INI.
 The [2.x Rolling release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/rolling-2)
 and the legacy 1.x update line remain separate.
@@ -305,7 +322,7 @@ See [Release Notes](RELEASE_NOTES.md) for changes, verification and limitations.
 
 ## Download and installation
 
-1. Download the Win64 ZIP from the [stable 2.7 release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.7).
+1. Download [TMILitePlusBundle for Windows x64](https://github.com/SbiriJJ/tmi-lite-plus/releases/download/v2.8/TMILitePlusBundle-2.8.9844.36910-Win64.zip) from the [stable 2.8 release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.8).
 2. Check the archive against its published SHA-256 checksum.
 3. Extract the **complete** archive into a writable directory.
 4. Start `TMILitePlus.exe` and accept the versioned disclaimer/EULA.
@@ -346,7 +363,7 @@ The host/frontends still require 64-bit Windows. A **remote target** can use the
 modern Win64 console or the separate Win32 console tested on an XP VM:
 
 1. Download the separate **TMI Remote Windows ZIP** from the same
-   [numbered release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.7) as the Host
+   [numbered release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.8) as the Host
    and verify its published SHA-256. Copy the matching `TMIRemote64.exe` +
    `TMIRemote64.ini`, or `TMIRemote86.exe` + `TMIRemote86.ini`, to the target.
 2. Set `HostIP` in that INI to the actual IPv4 address of the TMI Host computer.
@@ -410,7 +427,7 @@ cross-client coordination with that app.
 Use the complete 2.x bundle linked above, not an old single-EXE update package.
 The 2.x **Release** channel uses `stable-2`. **Rolling** also considers newer
 eligible bundles from `rolling-2`; it does not install an older rolling build
-over stable 2.7. Legacy 1.x assets and the `rolling` endpoint are unchanged.
+over stable 2.8. Legacy 1.x assets and the `rolling` endpoint are unchanged.
 
 The visible Release/Rolling choices and check schedules remain unchanged.
 Remote 2.x packages stage all four executables plus supplied runtime assets

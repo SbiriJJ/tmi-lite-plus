@@ -1,18 +1,27 @@
 # TMI Lite+ for AI agents — Development Notes
 
-Document version 2.7  
-Stable 2.7.9824.39087 — 24 November 2026  
-Rolling 2.6.9820.29566 — 20 November 2026  
-Codex CLI used for development: 0.172.0  
+Document version 2.8  
+Stable 2.8.9844.36910 — 14 December 2026  
+Rolling 2.7.9832.23393 — 2 December 2026  
+Codex CLI used for development: 0.177.4  
 Local IPC protocol: 18
 
-## Version 2.7 browser and thread settings
+## Version 2.8 browser and thread settings
 
-Browser Tools adds an optional stdio Playwright server to the selected work's
-Codex launch only. The existing Windows process job owns its Node child and
-stops it when the work reconnects with Browser Tools off. The global Codex
-configuration is not written. Packaging includes setup instructions, not Node
-or npm dependencies.
+The optional TMI Browser integration advertises four focused
+tools via the existing native MCP. Using a tool requires a tab explicitly
+shared with its work; sharing and release do not reconnect the work.
+Chrome Native Messaging
+starts one small stdio connector to the same-user TMI Host pipe; it does not
+start a Node worker or open a TCP port. The extension owns DOM queries and
+sequenced actions and returns only the requested result. The Host owns tab
+assignments and revocation. The global Codex configuration is not written.
+
+The main bundle, Browser Tools and Remote have separate archives and checksums.
+Only the main bundle is offered via the stable updater. The host coordinates
+expiring-credit redemption across frontends. For MCP approvals, Codex signals
+a conversation grant separately from the session persistence value used in
+the reply. A one-time response carries no persistence metadata.
 
 Speed controls use the model catalog's advertised service-tier IDs and one
 native `serviceTier` setting. The Sample byte cap is gated by the selected

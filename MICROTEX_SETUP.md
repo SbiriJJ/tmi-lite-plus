@@ -1,6 +1,6 @@
-# Optional local formula rendering — TMI Lite+ 2.7
+# Optional local formula rendering — TMI Lite+ 2.8
 
-Document version 2.7
+Document version 2.8
 
 Unicode formula display and the PNG/JPEG/BMP/GIF image viewer work without
 MicroTeX. Graphical formula viewing is optional and entirely local: no AI or
