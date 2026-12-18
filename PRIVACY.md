@@ -1,7 +1,7 @@
 # TMI Lite+ Privacy Notice
 
-Version 2.8  
-Last updated: 14 December 2026
+Version 2.9  
+Last updated: 18 December 2026
 
 ## Summary
 
@@ -112,12 +112,18 @@ approved later RW upgrade; `Permission=RW` asks for both scopes initially.
 The INI contains the Host address, port, initial consent scope and retry delay,
 not an AI account or password.
 
-**The current transport is not encrypted. IP-based authorization is not
-cryptographic authentication.** Window metadata, text, PNG screenshots, action
-arguments and responses travel over that LAN connection in plaintext. Use only
-an operator-controlled trusted LAN; never expose the port to the Internet or
-use it on an untrusted network. Remote observations returned to the agent may
-also reach the configured AI provider and remain in Codex history.
+**TMIRemote64 and TMIRemote86** use TLS with a pairing code to compare on
+the Host and the target. Windows stores local identity keys. Each endpoint
+remembers its peer's fingerprint by IP in `[RemotePeers]`. These records
+persist across restarts and are separate from the operator's RO/RW consent.
+
+**TMIRemoteXP** is restricted to a directly connected trusted IPv4 LAN.
+Its traffic is unencrypted. IP checks are not cryptographic authentication.
+Window metadata, text, PNG screenshots, action arguments and responses, and
+any file paths or contents transferred by the XP file tools travel in plaintext.
+Use all editions only on an operator-controlled trusted LAN; never expose
+the port to the Internet. Remote observations and file data returned to the
+agent may also reach the configured AI provider and remain in Codex history.
 
 The optional window monitor sends complete PNGs to one token-authenticated TCP
 reader on the Host computer, through a listener bound only to loopback. It uses
@@ -183,6 +189,12 @@ TMI Lite+ may initiate network activity when:
   Host handles an explicitly requested Remote connection and tool call;
 - a Visualize fragment is rendered for an inline preview or opened by the User,
   and its static scripts, styles, images or fonts use allowed external CDNs;
+- opening **CLI Setup > Check configuration** for a CLI version without a
+  cached schema requests that version's public configuration schema from
+  GitHub. The request identifies the CLI version, not the contents of your
+  configuration. The schema is kept in `%LOCALAPPDATA%\TMILitePlus\ConfigHelp`
+  until removed. Selecting a key performs a local lookup. **Online reference**
+  opens the current public documentation in your default browser;
 - scheduled or manual Release/Rolling checks contact the public GitHub
   repository and download an available application update.
 
@@ -241,8 +253,9 @@ does not change native Codex/account statistics.
 
 To stop Remote and clear its in-memory approvals, exit its console. While a task
 connection is active, ESC from any window ends/revokes it; while idle, focus the
-console and press ESC to clear remembered approval. Remove the matching EXE/INI
-to remove its deployment settings. This does not undo completed remote actions
+console and press ESC to clear remembered approval. This does not remove
+pairing records. Removing the target INI does not clear the Host's peer
+fingerprint or delete the Windows identity keys. This does not undo remote actions
 or delete Codex/provider history.
 
 ## Changes

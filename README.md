@@ -19,18 +19,35 @@ cache writes, output, reasoning tokens and elapsed time. On-demand Usage charts
 and host-owned working-time statistics help compare workflows without claiming
 to calculate subscription billing costs.
 
-Published stable Windows executable version: **2.8.9844.36910** (Release/Win64).
+Published stable Windows executable version: **2.9.9848.24135** (Release/Win64).
 Independent **2.x Rolling** build: **2.7.9832.23393** (2 December 2026).
-Version 2.8 was developed with Codex CLI **0.177.4**. Compatibility can vary
+Version 2.9 was developed with Codex CLI **0.179.0**. Compatibility can vary
 by provider, Codex version and Windows sandbox backend.
 
-[![Release 2.x](https://img.shields.io/badge/Release%202.x-2.8-blue?style=flat-square)](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.8)
+[![Release 2.x](https://img.shields.io/badge/Release%202.x-2.9-blue?style=flat-square)](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.9)
 [![Rolling 2.x](https://img.shields.io/badge/Rolling%202.x-2.7.9832.23393-orange?style=flat-square)](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/rolling-2)
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=flat-square)](#requirements)
-[![Codex CLI](https://img.shields.io/badge/Codex%20CLI-0.177.4-6f42c1?style=flat-square)](https://developers.openai.com/codex/)
+[![Codex CLI](https://img.shields.io/badge/Codex%20CLI-0.179.0-6f42c1?style=flat-square)](https://developers.openai.com/codex/)
 [![Downloads](https://img.shields.io/github/downloads/SbiriJJ/tmi-lite-plus/total?style=flat-square&color=brightgreen)](https://github.com/SbiriJJ/tmi-lite-plus/releases)
 [![License](https://img.shields.io/badge/license-Custom%20EULA-lightgrey?style=flat-square)](EULA.md)
 [![Status](https://img.shields.io/badge/status-unofficial-orange?style=flat-square)](LEGAL_NOTICE.md)
+
+## What's new in stable 2.9
+
+- **CLI Setup → Check configuration:** find obsolete settings, inspect values,
+  add a parameter or replace a known alias. The selected Codex CLI checks a
+  draft before you confirm. Help uses the official schema for that version
+  and works offline once downloaded.
+- **Threads:** a blue dot flags unread results where Codex supports it. A
+  thread assigned to a project stays in that project even if its working
+  directory is Documents. Historical file summaries appear when supplied by Codex.
+- **Permissions:** TMI keeps the first prompt if the new thread's permissions
+  differ from your selection. Retry requests outside the sandbox are clearer.
+- **Remote:** Win64 and modern Win32 use TLS with pairing. The separate
+  **TMIRemoteXP** edition uses unencrypted TCP on a directly connected trusted
+  LAN only. [Choose the correct edition](#remote-computer-control) before upgrading.
+
+See the [2.9 release notes](RELEASE_NOTES.md) for all three downloads.
 
 ## What's new in stable 2.8
 
@@ -175,9 +192,8 @@ Rolling 2.4 improvements, also included in 2.6.
   Remote console paints its first border before admitting access. Fresh Y/N
   input is required for each authorization.
 
-**Remote is for operator-controlled trusted LANs only. Its TCP traffic is not
-encrypted and IP authorization is not cryptographic authentication. Do not expose
-it to the Internet.** XP VM consent, Unicode writes, full-window PNG and ESC tests
+**Remote 2.4 used unencrypted TCP. For current transport and pairing requirements,
+see [Remote computer control](#remote-computer-control).** XP VM consent, Unicode writes, full-window PNG and ESC tests
 passed; physical-LAN outage tests, real Remote64 deployment and Windows 2000
 execution remain unverified. See [Remote computer control](#remote-computer-control).
 
@@ -278,10 +294,10 @@ Version 2.2 also retains these stable 2.1 improvements:
 - **Agent snapshots while working:** inspect an agent's conversation through
   its parent's process without resuming it or changing the parent writer.
 
-The [stable 2.8 release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.8)
+The [stable 2.9 release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.9)
 provides the Win64 application bundle and two optional downloads:
-Browser Tools for Chrome and a Windows ZIP for both Remote editions.
-Copy the selected Remote EXE to the target manually and keep its existing INI.
+Browser Tools for Chrome and a Windows ZIP for all three Remote editions.
+Deploy Remote manually and review its INI against the supplied example.
 The [2.x Rolling release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/rolling-2)
 and the legacy 1.x update line remain separate.
 
@@ -322,7 +338,7 @@ See [Release Notes](RELEASE_NOTES.md) for changes, verification and limitations.
 
 ## Download and installation
 
-1. Download [TMILitePlusBundle for Windows x64](https://github.com/SbiriJJ/tmi-lite-plus/releases/download/v2.8/TMILitePlusBundle-2.8.9844.36910-Win64.zip) from the [stable 2.8 release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.8).
+1. Download the **TMILitePlusBundle** ZIP for Windows x64 from the [stable 2.9 release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.9).
 2. Check the archive against its published SHA-256 checksum.
 3. Extract the **complete** archive into a writable directory.
 4. Start `TMILitePlus.exe` and accept the versioned disclaimer/EULA.
@@ -359,18 +375,20 @@ Apps rendering is not included.
 
 ## Remote computer control
 
-The host/frontends still require 64-bit Windows. A **remote target** can use the
-modern Win64 console or the separate Win32 console tested on an XP VM:
+Host and frontends require 64-bit Windows. On the remote target, choose
+`TMIRemote64` for modern x64 Windows, `TMIRemote86` for modern 32-bit Windows
+or `TMIRemoteXP` for legacy XP. The 2.8 legacy x86 program is now **TMIRemoteXP**.
 
 1. Download the separate **TMI Remote Windows ZIP** from the same
-   [numbered release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.8) as the Host
-   and verify its published SHA-256. Copy the matching `TMIRemote64.exe` +
-   `TMIRemote64.ini`, or `TMIRemote86.exe` + `TMIRemote86.ini`, to the target.
+   [numbered release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.9) as the Host
+   and verify its published SHA-256. Copy the chosen EXE and matching INI.
 2. Set `HostIP` in that INI to the actual IPv4 address of the TMI Host computer.
    Remote initiates TCP to Host, default port **47931**; it does not listen for
    unrestricted incoming clients. Allow that Host port manually if needed.
 3. Start the Remote console and ask the agent to connect to the **remote target's
-   IP**. The operator verifies the Host IP/scope and presses **Y** or **N**.
+   IP**. For 64/86, compare the code on the target with **Host tray → Pending
+   requests → Pair Remote** before accepting the pairing. The operator separately
+   verifies the Host IP and permission scope and presses **Y** or **N**.
 4. The agent can inspect windows, read content or request supported actions.
    `Permission=RO` requires separate approval for a later RW upgrade; denying
    the upgrade keeps RO. `Permission=RW` asks for both modes at first consent.
@@ -380,11 +398,11 @@ modern Win64 console or the separate Win32 console tested on an XP VM:
    memory until Remote restart or ESC in the idle Remote console.
 
 No installation, Codex, OpenAI login or extra deployment DLL is required on the
-target. Win32 uses native window messages/GDI, not UIA or physical input, and
-does not offer every Win64 operation. Windows 2000 and actual Remote64 deployment
-are not yet validated. Connection-loss/recovery has isolated regression coverage;
-its physical-LAN operator test remains pending. This is **not encrypted remote
-administration for untrusted networks**. Read the [User Guide](USER_GUIDE.md#tmi-remote-trusted-lan)
+target. The two modern editions use TLS with persistent peer fingerprints.
+**XP traffic is unencrypted** and restricted to a directly connected IPv4 LAN.
+Never expose any edition to the Internet. The XP edition was exercised in a VM;
+physical-LAN outage and recovery testing remains pending.
+Read the [User Guide](USER_GUIDE.md#tmi-remote-trusted-lan)
 and the README supplied in the Remote ZIP before enabling access. Remote is an
 optional, separately deployed package; normal frontend updates do not replace
 an EXE or INI on another computer.
@@ -427,10 +445,10 @@ cross-client coordination with that app.
 Use the complete 2.x bundle linked above, not an old single-EXE update package.
 The 2.x **Release** channel uses `stable-2`. **Rolling** also considers newer
 eligible bundles from `rolling-2`; it does not install an older rolling build
-over stable 2.8. Legacy 1.x assets and the `rolling` endpoint are unchanged.
+over stable 2.9. Legacy 1.x assets and the `rolling` endpoint are unchanged.
 
 The visible Release/Rolling choices and check schedules remain unchanged.
-Remote 2.x packages stage all four executables plus supplied runtime assets
+The 2.x application updater stages all four executables plus supplied runtime assets
 and documentation; personal INI settings are never overwritten. Package names
 use `TMILitePlusBundle-2.x.G.T-Win64.zip`, which the legacy updater does not
 recognize. Upgrade from 1.x remains a manual full-ZIP installation.

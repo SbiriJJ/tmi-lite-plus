@@ -1,7 +1,7 @@
 # TMI Lite+ Third-Party Notices
 
-Document version 2.8  
-Last updated: 14 December 2026
+Document version 2.9  
+Last updated: 18 December 2026
 
 TMI Lite+ interoperates with or is built using third-party products. Those
 products remain governed by their own licenses and terms.
@@ -31,8 +31,9 @@ rights beyond those licenses.
 ## Microsoft Windows
 
 TMI Lite+ uses Windows APIs. The main application/Host bundle is Windows x64;
-the optional, separately deployed TMI Remote package includes modern Win64 and
-legacy Win32 console implementations. Windows and related marks belong to
+the optional, separately deployed TMI Remote package includes Win64, Win32
+and legacy XP consoles. The two modern editions use the Windows Schannel
+and CNG APIs. Windows and related marks belong to
 Microsoft Corporation.
 
 ## Visualize viewer dependencies

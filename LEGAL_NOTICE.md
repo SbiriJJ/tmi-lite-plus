@@ -1,7 +1,7 @@
 # TMI Lite+ Legal and Copyright Notice
 
-Document version 2.8  
-Last updated: 14 December 2026
+Document version 2.9  
+Last updated: 18 December 2026
 
 ## Copyright
 

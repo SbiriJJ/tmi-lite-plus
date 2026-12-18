@@ -1,10 +1,61 @@
 # TMI Lite+ for AI agents — Development Notes
 
-Document version 2.8  
-Stable 2.8.9844.36910 — 14 December 2026  
+Document version 2.9  
+Stable 2.9.9848.24135 — 18 December 2026
 Rolling 2.7.9832.23393 — 2 December 2026  
-Codex CLI used for development: 0.177.4  
+Codex CLI used for development: 0.179.0  
 Local IPC protocol: 18
+
+## Version 2.9 — configuration, conversation state and Remote
+
+**Configuration review.** The Host collects configuration and deprecation
+notices per executable, removes repeated notices and omits assignment values
+from the shared warning text. The CLI Setup indicator responds to warning
+changes independently of version-check completion. **Check configuration**
+in Maintenance uses the selected executable's `features list` and
+`app-server --print-startup-config --strict-config`. Each check uses an isolated
+temporary `CODEX_HOME` and working directory. It does not start a conversation,
+edit project files or apply strict mode to normal app-server startup.
+
+The global TOML editor tracks offsets of individual scalar assignments,
+keeps unrelated text and comments intact, and distinguishes recognized aliases,
+removed/deprecated features and keys absent from the feature listing.
+Only a valid, user-confirmed draft can replace the original. Changed source
+text requires a fresh review. Online help uses the schema from the
+`rust-v<selected-version>` tag of `openai/codex`; only the version enters the
+request. TMI caches parsed and validated schema files under
+`%LOCALAPPDATA%\TMILitePlus\ConfigHelp`. The displayed parameter help resolves
+local schema references and alternatives, with no request per selection.
+Schema availability is independent of CLI validation.
+
+**Thread state.** An explicit project ID takes precedence over the Documents
+path grouping. An expanded ordinary group refreshes its scope without
+starting a second request for a scope already loading. When available,
+`thread/list` read states, restored thread state and `thread/readState/changed`
+notifications drive a blue marker. TMI sends `thread/readState/update` with
+the expected revision only after the relevant result is visible in the
+foreground conversation. Revision conflicts use the returned state without
+automatically resending the request. This does not page extra history.
+Loaded `fileEdits` metadata can supply paths, renames and net counts to
+Changed Files; it is not patch text or an Activity replay.
+
+The first turn inherits permissions established by `thread/start`; TMI does
+not replay a simplified permission override. A mismatch retains the prompt.
+Explicit command-denial reasons identify retries outside the sandbox;
+`approvalId` remains opaque. Pending non-blocking questions set the frontend
+taskbar indicator independently of the Host request queue. A Codex sleep
+item pauses Worktime for that turn while leaving the turn active and steerable.
+
+**Remote deployment.** The optional archive now has three EXE/INI pairs.
+Remote64 and modern Remote86 use TLS with paired peer fingerprints. The
+legacy Delphi 7 target is now RemoteXP, restricted to a directly connected
+trusted IPv4 LAN with plaintext transport. Pairing is distinct from the
+in-memory RO/RW grant. All variants validate configuration before connection,
+advertise capabilities and support native desktop operations. Only Remote64
+offers UI Automation. The directory-policy query is shared; direct file
+operations in this release are specific to RemoteXP. Consult the current
+Remote README and User Guide for deployment and restrictions. Older Remote
+sections below describe the releases in which those features were introduced.
 
 ## Version 2.8 browser and thread settings
 
@@ -124,16 +175,20 @@ normal editor opening; an ambiguous IDE or Bridge error is not silently
 treated as absence. Live Delphi navigation requires the matching Bridge CLI
 and IDE package; neither is part of this update bundle.
 
-Worktime only consumes native Limits updates from an active local turn. A
-quota change and a deadline shift of at least two minutes can close a cycle in
-either direction; an equal percentage with a moving deadline cannot. A known
-old deadline disqualifies increases, not decreases. The new cycle starts at
-the first observed quota, which can be below the previous one. Same-cycle drops
+Worktime uses native Limits updates during a local turn or its outstanding
+subagents. It matches the current deadline first (less than two minutes of
+jitter), then checks retained periods in the same quota group and window.
+Late drops can reopen an older period without moving the live indicator.
+Each resident contributes elapsed Working time once. Outstanding work holds a
+period open across a reset; waiting and child activity do not add extra timers.
+A rolling deadline at 100% is not a reset. The first reading of a new period
+can be below the preceding percentage. Same-cycle drops
 divide measured time by the point count. At a true boundary, pending time is
 added undivided to the closing cycle's last measured point, splitting only that
 point out of a grouped sample if necessary. A cycle with no measured point
-retains closing duration without generating a synthetic drop. No statistics
-schema change or reconciliation cycle is introduced.
+can retain unallocated time in unused history slots without generating a drop.
+Schema 2 now accepts concurrent open periods and overlapping end times. Only
+the latest period is extrapolated in the main window.
 
 The host tray **Diagnostics** toggle starts off. Its 128-entry RAM buffer
 keeps distinct Worktime receipts and accounting decisions and deduplicates
@@ -150,10 +205,10 @@ TMI Remote adds target-scoped desktop tools without moving network ownership
 into a frontend. Host owns `remote_connect`/`remote_call`/`remote_status`/
 `remote_release`, a lazy TCP listener and work/task release. Each Remote
 initiates its connection to its configured Host IPv4/port (default 47931).
-The currently approved deployment is operator-controlled trusted LAN plaintext,
-not TLS or cryptographic IP authentication. No Internet relay is provided.
+Version 2.4 used plaintext on an operator-controlled trusted LAN. For the
+current TLS and legacy XP transports, see the 2.9 section above.
 
-The deployment is a separately downloaded Remote ZIP: modern Release Win64
+The 2.4 deployment was a separately downloaded Remote ZIP: modern Release Win64
 `TMIRemote64` and a separate Delphi 7 Win32 `TMIRemote86`, each with a matching
 INI. Remote has no Codex/account dependency, tray or service installation. The
 legacy provider uses native messages/GDI; it does not inherit modern mandatory
@@ -276,7 +331,7 @@ Rolling reads `rolling-2`. Stable 2.6 advances `stable-2` and is GitHub's Latest
 numbered release. The independent 2.x Rolling package is 2.4.9805.29111;
 legacy 1.x assets and the legacy `rolling` endpoint stay unchanged. The direct versioned
 release links to the full bundle ZIP, named
-`TMILitePlusBundle-2.6.G.T-Win64.zip`. The old single-EXE package recognizer does
+`TMILitePlusBundle-2.9.G.T-Win64.zip`. The old single-EXE package recognizer does
 not accept this bundle. The 2.x extractor stages all four matching EXEs and
 the package's approved runtime/documentation files; personal INI is excluded.
 Fixture validation of extraction/staging is distinct from a live network update.
@@ -450,8 +505,8 @@ are unchanged. See Release Notes and User Guide for public operational guidance.
   Assign to project / New or in the accepted manual assignment preview.
 - Documents comparison uses the normalized Windows-known folder and all its
   descendants with a directory-boundary match, not a literal folder name.
-  Documents presentation takes precedence over a stale project ID without
-  replacing the actual cwd or clearing that ID. Both assignment modes exclude
+  Since 2.9, the Documents group only applies without an assigned project;
+  changing membership does not change the actual cwd. Both assignment modes exclude
   these paths. Empty-project automatic assignment remains once per frontend:
   only explicit expansion of a real project requests the check, and only its
   server response with zero active threads triggers it,

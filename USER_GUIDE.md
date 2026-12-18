@@ -1,9 +1,9 @@
 # TMI Lite+ for AI agents — User Guide
 
-Version 2.8  
-Stable build: 2.8.9844.36910 — 14 December 2026  
+Version 2.9  
+Stable build: 2.9.9848.24135 — 18 December 2026
 2.x Rolling build: 2.7.9832.23393 — 2 December 2026  
-Codex CLI used for development: 0.177.4
+Codex CLI used for development: 0.179.0
 
 TMI Lite+ is a lightweight independent Windows client for Codex CLI. It does
 not provide an AI model, account or subscription. It is hobby-developed and
@@ -15,7 +15,7 @@ the user's discretion and risk. Read the supplied EULA and notices.
 Extract the complete Win64 package into a writable directory. Keep
 `TMILitePlus.exe`, `TMIHost.exe`, `TMIDesktop.exe`,
 `TMIMaintenance.exe`, documentation and viewer assets together.
-All four executables must be from the same bundle. Version 2.8 uses local IPC
+All four executables must be from the same bundle. Version 2.9 uses local IPC
 protocol 18; update the runtime executables together, not one binary at a time.
 Start `TMILitePlus.exe`; it starts/connects to the resident host as needed.
 Accept the versioned EULA when requested. Acceptance stores its version and
@@ -58,13 +58,22 @@ order, then **Unassigned**, **Documents** and **Archived**.
   They do not provide a cross-process database watcher for the ChatGPT desktop app.
 - **Unassigned** contains active threads without a project, except those
   presented in Documents.
-- **Documents** includes the current user's Windows-known Documents folder
-  and every descendant, including redirected paths. It takes presentation
-  precedence over an old project ID but preserves the real working directory
-  and does not clear that ID.
+- **Documents** groups unassigned threads working in the current user's Windows
+  Documents folder or a subfolder, including redirected paths. An assigned
+  thread appears under its project even when it works in Documents. Reopening
+  a project or special group refreshes its contents, except for an already
+  loaded Pinned group.
 - **Archived** is always available at the bottom. Expand it to load archived
   metadata. Selecting an archived row shows information without resuming it;
   its context menu offers **Unarchive** and **Delete**, with confirmation.
+
+When Codex supplies read state, a **blue dot** marks a thread with an unread
+result. Bring its conversation to the foreground and scroll to the first unread
+response. TMI reports it read only when the relevant text is in view. Loading
+the list, keeping the window minimized or covering the conversation with the
+Queue panel does not mark the result read. If the result is outside the loaded
+history, load more history to reach it. TMI does not fetch extra messages or
+change the history limit just to clear a dot.
 
 The search icon opens a modeless **Search** window. Enter a query and press Enter
 or Search: title matches arrive first, followed by single-line message excerpts.
@@ -89,6 +98,9 @@ silently. Choose an existing project, explicitly create a named
 project, or leave it unassigned. Global/special-group New starts without a project;
 New in a real project preselects that project. Choosing a directory does not
 create a project. The first prompt keeps the model and reasoning selected for it.
+If Codex confirms different permissions for a new thread, TMI retains the
+unsent prompt and explains the difference in Activity. Check the effective
+settings before sending again.
 **Duplicate (fork)** retains the source project independently of the chosen
 working directory and requires an initial prompt. Rename and project assignment
 are server-backed operations. Named project creation is explicit.
@@ -213,6 +225,10 @@ instead, use **Enqueue**.
 Steer keeps the prompt and attachments visible and locks editing until Codex
 acknowledges the request. If the turn ends first or the request fails, TMI
 unlocks and retains the draft.
+
+**Sleeping** means Codex has paused the current turn, not completed it.
+You can still use **Steer**. The host preserves this state when you reattach
+and excludes the sleeping interval from local Worktime.
 
 In the prompt editor, **Alt+Backspace** undoes one edit and
 **Alt+Shift+Backspace** redoes it. A paste or deletion of a selection counts
@@ -469,6 +485,11 @@ is the setting reported by Codex, not a guarantee of automatic approval.
 Check the working directory and requested access. In particular, assigning
 a project to a thread started in Documents does not change its working directory.
 
+**Retry outside sandbox** means Codex explicitly reported that a command
+failed in the sandbox and is asking to try it again outside that boundary.
+Review the command and working directory before deciding. The label does
+not grant extra permissions or change your saved settings.
+
 For MCP tool approvals, **Accept** applies once. Depending on the choices
 Codex offers, **For session** remembers the approval for this session,
 **For this chat** applies to this conversation and **Always allow** saves
@@ -482,6 +503,8 @@ Conversation Questions can be answered from their window or dismissed when
 already answered by an ordinary prompt. Dismissal is session-local. When all
 answers have been submitted, the Questions window closes. A question does not
 always mean the agent is waiting or that the task must be interrupted.
+The frontend's taskbar icon shows the yellow dot whenever **Questions** has
+pending items, even if the agent is still working and the green dot is also on.
 Press Ctrl+Enter in the Questions window to send the selected or written reply.
 The shortcut does not insert a newline; ordinary Enter keeps its normal behavior.
 
@@ -624,9 +647,10 @@ The TMI Host computer still runs the normal x64 application and authenticated
 Codex. On each target, only a console EXE and its matching INI are needed; no
 Codex, ChatGPT desktop app, OpenAI login, tray app or service is installed there.
 
-**Use only on an operator-controlled trusted LAN. Traffic is not encrypted. IP
-authorization is not cryptographic authentication. Do not expose the Host port
-to the Internet or connect over an untrusted network.**
+**Use only on an operator-controlled trusted LAN.** Remote64 and Remote86
+use TLS with mutual authentication after pairing. RemoteXP uses plaintext
+without authenticated pairing and requires a directly connected, isolated
+IPv4 LAN. Do not expose the Host port to the Internet.
 
 #### Deploy and connect
 
@@ -634,10 +658,10 @@ to the Internet or connect over an untrusted network.**
    `rolling-2` release as your Host
    and verify it using its own published SHA-256 file. The normal Win64 bundle
    and its automatic updater do not deploy Remote to another computer.
-2. Copy one matching pair to the target: `TMIRemote64.exe` + `TMIRemote64.ini`
-   for modern x64 Windows, or `TMIRemote86.exe` + `TMIRemote86.ini` for legacy
-   Win32. The two providers are separate implementations, not one modern binary
-   running unchanged on XP. Keep the EXE/INI basenames matching.
+2. Copy one matching EXE/INI pair to the target: **TMIRemote64** for modern
+   x64 Windows, **TMIRemote86** for modern 32-bit Windows, or **TMIRemoteXP**
+   for Windows XP. **Upgrading from 2.8 on XP?** The legacy executable changed
+   name. Use the XP pair, not the new Remote86. Update Host and Remote together.
 3. In the target's INI, replace the loopback default with the actual IPv4 address
    of the computer running **TMI Host**, and select the initial consent scope:
 
@@ -653,10 +677,20 @@ to the Internet or connect over an untrusted network.**
    addresses Remote by the **target computer's** IP. Restart Remote after INI
    changes. If required, manually allow inbound TCP port 47931 on the Host;
    TMI never changes firewall rules or router forwarding automatically.
-4. Start the Remote console. Ask the agent to use `remote_connect` with the
+4. Start the Remote console and check for **Configuration load OK**. All four
+   settings above are required. Use blank lines or comments beginning with
+   `;` in column one. Unknown entries, duplicates or invalid values prevent
+   connection; correct the errors listed in the console and restart Remote.
+   On XP keep CRLF line endings and no BOM.
+5. Ask the agent to use `remote_connect` with the
    target's IPv4 and `RO` or `RW`. The first Remote tool starts the Host listener;
    ordinary local Computer Use does not start a network listener.
-5. At the target, verify the displayed Host IP and scope. Press **Y** to allow
+6. On the first Remote64/86 connection, compare the code on the Remote
+   console with **Pair Remote** in the Host tray's pending requests. Approve
+   on both computers only if the codes match. Pairing is separate from
+   permission to control the desktop. Peer fingerprints are stored under
+   `[RemotePeers]` in the respective INIs. Keep each INI local and writable.
+7. At the target, verify the displayed Host IP and scope. Press **Y** to allow
    or **N** to deny. No Enter is required and the key is not echoed. The console
    prints the outcome; a question left in the console history is not proof that
    it is still pending. Each question requires a fresh key press.
@@ -679,8 +713,8 @@ The Remote package also shows **Codex is using your computer
 lifetime and with the same azure/red scope. The notice is click-through,
 does not activate and disappears with the border when access is released.
 It is native WinAPI/GDI, with no graphical framework or runtime library added.
-To update a Remote already configured, replace its matching EXE with the new
-one from the matching separate Remote ZIP; retain the target's existing INI.
+For subsequent updates keep the machine's own settings and pairing information.
+Never copy a paired INI to another computer.
 
 **While the border is visible, ESC from any window on the Remote computer
 interrupts the current operation, ends the task connection and revokes remembered
@@ -695,12 +729,31 @@ a later task can reuse that scope without asking again.
 
 After normal release, global ESC is removed so it does not affect other programs.
 To revoke the remembered grant while idle, focus the Remote console and press
-ESC there. Restarting Remote also clears it. Revocation does not undo actions
-already performed or delete earlier observations from the agent's history.
+ESC there. Restarting Remote also clears it. Revocation does not remove a
+TLS pairing, undo completed actions or delete earlier observations.
+
+#### Desktop and file operations
+
+The agent can target a native control, set an entire field and request Enter.
+Remote verifies the text before queuing Enter once. Queued input is not proof
+that the program acted on it. A click can ask Remote to check for a dialog or
+menu. If the result is uncertain, check the current state before repeating an
+action. Some older programs need focus, or expose only their rendered pixels.
+
+All editions can report directory policy with `file_access`; this does not
+grant Windows rights. In this release **RemoteXP** also offers direct directory
+listing, UTF-8 text reads and writes, directory creation, and individual file
+copy/move. These are not shell commands. For unlisted subdirectories, writes
+require an RW grant and explicit user instructions naming the directory and
+operation. The optional `[FileAccess]` section supports `DENY`, `RO` (or `R`)
+and `RW`. A denied tree stays blocked. Unlisted drive roots are read-only;
+the system drive root, Windows tree and system/read-only files stay protected
+from writes. These rules apply to the direct file tools, not to programs
+operated through the desktop. See the Remote ZIP's README for examples.
 
 #### Window monitor
 
-Use matching 2.6 Host and Remote builds. On an authorized RO or RW connection,
+Use matching Host and Remote builds. On an authorized RO or RW connection,
 find the window with `remote_call` / `list_windows` and start `remote_monitor`
 with the target IP and returned `windowId`. Select `request`, `interval`, or
 `change` mode. Interval and change modes sample at `intervalMs` (1000 by default;
@@ -746,18 +799,16 @@ unreachable Host, the border can remain on intentionally: use ESC on Remote.
 Win64 offers native window messages, semantic UIA and PNG capture, subject to
 the same Windows/provider limits as local tools. Native operations do not
 implicitly activate the target; UIA/physical actions retain their own constraints.
-Win32 provides native enumeration/text, Unicode native editing, supported direct
-clicks, wheel/key messages and full-window GDI PNG. Its ordinary observation
-command does not support crop; the window monitor supports client-area crop on
-both editions. Win32 does not offer UIA, physical input, drag, application
-launching or the general `activate_window` action. Locked/protected desktops and
-Windows permissions are not bypassed. Neither provider grants hidden or
-unattended Internet access.
+Remote86 and RemoteXP use native controls and GDI capture without UI Automation.
+They support explicit window activation and key combinations such as Shift+F6
+when the window is in the foreground and the intended control has focus.
+Check `remote_status` for supported operations. Remote does not bypass locked
+desktops or Windows permissions.
 
 XP VM operator tests passed for RO/RW consent, denied upgrades, grant reuse,
 native Unicode writing, full-window PNG, initial azure border and active/idle
 ESC behavior. The 2.6 Win32 monitor also delivered two live cropped PNGs of
-Quindos-Graphics on Misura-VM2 in RO mode without changing focus. The full area
+Quindos-Graphics in RO mode without changing focus. The full area
 was refused because part was off-screen. **Physical-LAN outage tests, multiple Remote peers, actual
 Remote64 deployment and Windows 2000 execution remain unverified.** Linux is
 not included. See the README in the Remote ZIP for deployment details.
@@ -864,8 +915,13 @@ TMI does not add its own retry loop.
 In MCP, **Details** reads the selected server. Use **All servers** to load
 the full catalog for diagnostics.
 
-Changed Files remains enabled without sending a prompt, including while
-disconnected. Its context menu starts with Diff, then Open; double-click opens
+**Changed Files** remains enabled without sending a prompt, including while
+disconnected. When Codex provides edit metadata for loaded turns, the list
+can also show historical paths, renames and net line counts. An unknown
+count is not zero. File metadata alone cannot recreate a diff or an Activity
+entry, so a listed file may have no historical patch to view.
+
+Its context menu starts with Diff, then Open; double-click opens
 the file normally. Changed Files and compact Activity diff markers open the
 same nonmodal diff viewer, scoped to the conversation and ordered by
 task/session/day. Opening it selects the latest edit automatically, including
@@ -943,8 +999,8 @@ Blank uses the default (orange at 80%, red disabled); 100% disables that color.
 
 TMI does not enable experimental background compaction. Manual Compact remains
 available; no compaction test switch or automatic activation is added here.
-Native read/unread result metadata is separate from conversation retention:
-this update adds no read-state control or automatic mark-as-read operation.
+The blue unread marker in the thread list is independent of conversation
+retention. Acknowledging a result neither removes nor reloads messages.
 Normal history and Full Load keep the fast summary view for turns with a final
 answer. When a loaded turn has no final answer, TMI additionally pages that
 turn's persisted messages, including commentary and partial answers. It keeps
@@ -969,8 +1025,8 @@ approximate statistic calculated by the host. Working time is summed across all
 resident threads, including detached threads; approval/input waits do not count.
 Two threads working for one minute therefore contribute two minutes. Each whole
 percentage decrease of the shared main subscription limit records a time sample.
-Only native Limits updates received by a resident thread during an active turn
-feed this statistic. Idle Polling and explicit account-limit reads update the
+Only native Limits updates received during a local turn or while its subagents
+are still active feed this statistic. Idle Polling and explicit account-limit reads update the
 Limits indicator only; they do not select a Worktime baseline, create samples
 or start quota-reset cycles. The most recently started turn selects the tracked
 subscription group; concurrent threads sharing that group still contribute.
@@ -983,27 +1039,22 @@ Current, Past and All select the retained quota-reset cycles. The last 200
 observed decreases are retained across cycles, one row per sample, newest first.
 Measured zero time remains a real observation. Older per-point data is retained
 as one-point samples when the saved format is upgraded.
-The next automatic-reset timestamp identifies a quota cycle
-approximately. Changes of less than two minutes are treated as estimation or
-rounding. A new cycle requires both a meaningful deadline change (forward or
-backward) and a change in the remaining percentage. A moving deadline alone
-at 100% is not a reset. The first observed quota in a new cycle need not be
-100% or higher than the previous value: a reset can happen during a long task
-that finishes below the earlier quota. An increase matching a known earlier
-cycle is ignored. Within a cycle the host keeps the lowest observed remaining
-percentage so an out-of-date increase does not count the same decrease twice.
-Each resident thread has its own already-counted Working total; only new time
-is added to the shared accumulator. A missing reset timestamp does not prove a
-new cycle.
+The host identifies a cycle by the quota group, window and next reset time,
+allowing for estimates that differ by less than two minutes. It checks the
+current cycle first, then earlier cycles. A late decrease updates the matching
+cycle in Past, not the live indicator. Stale increases are ignored.
+A later reset can start a new cycle even if the remaining percentage is the
+same or lower. A moving deadline at 100% alone is not a reset.
+A task or subagent still active across a reset can keep the earlier cycle
+open. The main window shows only the latest cycle. Each thread contributes
+only newly elapsed Working time and waits do not count.
 After restart the host restores the known limit identity from saved statistics.
 If an update omits unchanged metadata, only already-known identity/window
 metadata is reused; a new usage percentage is still required.
-At a reset, pending time is added undivided to the last measured point of the
-closing cycle. If that point belonged to a multi-point drop, only the last
-point changes. When there was no measured point, the closing duration is
-retained without inventing a drop. No extra cycle is added. Reset metadata is
-bounded to 201 retained cycles; completed samples keep their independent
-200-value allowance even if many empty resets occur.
+When a cycle closes, pending time is added undivided to its last measured
+point. If that point belonged to a multi-point drop, only the last point
+changes. A period with time but no measured drop can occupy an unused slot;
+it never displaces a measured step. Empty closed periods are removed.
 The current cycle and earlier cycles are saved by the host in the shared Windows
 registry, separately from UI preferences. Existing Usage and token counters
 remain unchanged. Click the Worktime text again to read a fresh graph snapshot.
@@ -1143,6 +1194,45 @@ from the official release channel, rather than resolving a changing `latest`
 target during installation. The installed executable must match that captured
 version before TMI changes the selection or removes older packages.
 
+### Check the global Codex configuration
+
+An orange **CLI Setup** button can indicate a configuration warning as well
+as an update. Hover over the button for details. In **CLI Setup**, first
+choose **Codex version to use**, then click **Check configuration**.
+The window identifies the selected version and the global `config.toml` file.
+It checks a temporary copy with that executable, not the newest available CLI.
+Warnings from the last connection are separate: they may concern a project
+file or command-line setting. This window does not edit either of those.
+
+1. **Existing settings** shows individual settings, their TOML values and
+   status. Select a row to read or copy its full value in **Selected value**.
+   Recognized credential fields are masked. The list is not a full text
+   editor: it does not offer multiline values or nested tables for removal.
+2. **Go to obsolete** jumps to a removed, deprecated or renamed setting.
+   The first is selected automatically. Use **Remove** to propose deleting
+   that setting, or **Use …** to rename a known equivalent while keeping its
+   value. An existing replacement is never overwritten. **Not listed** is
+   not proof that a key is obsolete.
+3. Under **New setting**, choose an available feature or enter a key such as
+   `memories.use_memories`. Enter a TOML value (for example `false`, a number
+   or a quoted string), then select **Add**.
+4. Review **Proposed changes**. TMI checks each draft. Only **Apply…** and
+   confirmation write an accepted draft. **Reload and reset** discards the
+   proposals and rereads the file. If another program has changed the file,
+   review it again before applying your changes.
+
+**Help** follows the selected row or new key. It shows the description,
+type, allowed values, limits and default when the selected CLI's schema
+provides them. Some keys have only a type or no help. On first use per version,
+TMI requests the public schema from the corresponding OpenAI Codex GitHub tag
+and caches it in `%LOCALAPPDATA%\TMILitePlus\ConfigHelp` for offline use.
+It does not upload your TOML. An unavailable schema does not prevent local
+validation. **Online reference** opens the current
+[Codex configuration guide](https://learn.chatgpt.com/docs/config-file/config-reference),
+which may differ from an older CLI.
+
+### CLI diagnostics and retained versions
+
 **Network diagnostics** is available for the selected Codex CLI 0.166.0 or later.
 It runs only when clicked, using `doctor --network-only --no-color --ascii` and
 streaming its output into CLI Setup's existing output area. It checks network
@@ -1187,7 +1277,7 @@ Rolling check frequency. TMI offers only the newest eligible bundle when its
 build number is higher than the installed one. A missing rolling build does
 not prevent a stable update. Checks run in the background; installation still
 requires confirmation. The legacy 1.x updater remains separate. The
-[stable 2.8 release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.8)
+[stable 2.9 release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.9)
 provides the full bundle for initial installation.
 
 Downloaded 2.x bundles stage the four
