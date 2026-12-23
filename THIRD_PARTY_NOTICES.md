@@ -1,7 +1,7 @@
 # TMI Lite+ Third-Party Notices
 
-Document version 2.9  
-Last updated: 18 December 2026
+Document version 2.10  
+Last updated: 23 December 2026
 
 TMI Lite+ interoperates with or is built using third-party products. Those
 products remain governed by their own licenses and terms.

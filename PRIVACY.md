@@ -1,7 +1,7 @@
 # TMI Lite+ Privacy Notice
 
-Version 2.9  
-Last updated: 18 December 2026
+Version 2.10  
+Last updated: 23 December 2026
 
 ## Summary
 
@@ -161,11 +161,19 @@ A requested Codex diagnostic ZIP can contain configuration, logs or conversation
 data according to the explicit choices shown before export. It is written to a
 new local destination. TMI does not upload the ZIP automatically.
 
-Compatible IDE Bridge operations can supply live file-change metadata and
-immutable diff-artifact references. TMI reads a selected artifact on request,
-validates its declared size/hash, and displays it locally. TMI does not restore
-these Bridge diffs on history reload, create a new permanent Bridge archive, or
-send the patch back to the agent merely to display it.
+For compatible Delphi IDE Bridge operations, TMI stores a local change index in
+`%LOCALAPPDATA%\TMILitePlus\BridgeChanges`, independent of the conversation
+history cache. It may contain thread, turn, tool call and change identifiers,
+timestamps, file paths, revisions, operation and save status, line counts,
+and patch references with sizes, SHA-256 hashes or unavailability reasons.
+It does not store source files, patch text, tool arguments or full MCP replies
+in this index.
+
+The Bridge maintains its own patch files and batch manifests. TMI validates
+the selected patch and displays it locally without sending it to the agent.
+To clear TMI's index, close TMI including the Host and remove the BridgeChanges
+directory. Reopening stored conversations can recreate entries from available
+Bridge reports. Clearing the index does not delete the Bridge's own files.
 
 Commands, MCP servers, network tools, browser tools, package managers, and
 other processes started through Codex CLI may independently read, transmit, or

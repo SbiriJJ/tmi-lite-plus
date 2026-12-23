@@ -1,6 +1,6 @@
 # TMI Browser for Chrome
 
-TMI Lite+ 2.9 — 18 December 2026
+TMI Lite+ 2.10 — 23 December 2026
 
 TMI Browser connects the agent to tabs you explicitly share in your existing
 Chrome profile. It uses Chrome's public extension APIs and a local Windows
@@ -9,8 +9,8 @@ configuration are needed.
 
 ## Install the optional Chrome add-on
 
-1. Install TMI Lite+ 2.9. From the [same release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.9),
-   download `TMIBrowserTools-2.9.9848.24135-Win64.zip`, verify its SHA-256
+1. Install TMI Lite+ 2.10. From the [same release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.10),
+   download `TMIBrowserTools-2.10.9853.24730-Win64.zip`, verify its SHA-256
    and extract it into the application directory, next to `TMIHost.exe`.
    Keep the subdirectories intact. This add-on is updated manually.
 2. In Chrome, open `chrome://extensions`, enable **Developer mode**, choose

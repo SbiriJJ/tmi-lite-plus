@@ -1,10 +1,25 @@
 # TMI Lite+ for AI agents — Development Notes
 
-Document version 2.9  
-Stable 2.9.9848.24135 — 18 December 2026
+Document version 2.10  
+Stable 2.10.9853.24730 — 23 December 2026
 Rolling 2.7.9832.23393 — 2 December 2026  
-Codex CLI used for development: 0.179.0  
+Codex CLI used for development: 0.180.0  
 Local IPC protocol: 18
+
+## Version 2.10 — MCP activity and file changes
+
+The Host records structured Delphi IDE Bridge change metadata separately from
+conversation text. Inline reports and referenced batch manifests feed the same
+change model. Replay identifies operations by their original identifiers, so
+reconnecting does not turn a repeated notification into another edit. Save-only
+reports update persistence state. The diff viewer reads the requested artifact,
+not the current working file. Source, patch content and complete MCP replies
+are not copied into the Bridge change index.
+
+Codex CLI 0.180.0 reports the environment for file references. TMI uses that
+context for live and restored links. Image storage is read from the active
+configuration layers. CLI retention uses local package creation times, not
+release dates from GitHub. IPC remains at version 18.
 
 ## Version 2.9 — configuration, conversation state and Remote
 
@@ -331,7 +346,7 @@ Rolling reads `rolling-2`. Stable 2.6 advances `stable-2` and is GitHub's Latest
 numbered release. The independent 2.x Rolling package is 2.4.9805.29111;
 legacy 1.x assets and the legacy `rolling` endpoint stay unchanged. The direct versioned
 release links to the full bundle ZIP, named
-`TMILitePlusBundle-2.9.G.T-Win64.zip`. The old single-EXE package recognizer does
+`TMILitePlusBundle-2.10.G.T-Win64.zip`. The old single-EXE package recognizer does
 not accept this bundle. The 2.x extractor stages all four matching EXEs and
 the package's approved runtime/documentation files; personal INI is excluded.
 Fixture validation of extraction/staging is distinct from a live network update.
