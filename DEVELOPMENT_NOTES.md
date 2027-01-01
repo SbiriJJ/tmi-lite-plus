@@ -1,10 +1,16 @@
 # TMI Lite+ for AI agents — Development Notes
 
-Document version 2.10  
-Stable 2.10.9853.24730 — 23 December 2026
+Document version 2.11  
+Stable 2.11.9862.32917 — 1 January 2027
 Rolling 2.7.9832.23393 — 2 December 2026  
 Codex CLI used for development: 0.180.0  
 Local IPC protocol: 18
+
+## Version 2.11 — project identity and Remote window handling
+
+- Project membership is checked by server ID, not inferred from a folder name. New and moved threads use confirmed server metadata. The desktop link opens a conversation without editing another client's project list.
+- The Win64 Remote executor test now exercises an independent window process. It checks the foreground before and after a native checkbox click and a second minimize/restore cycle. The capture test repeats PNG capture after an executor reset and checks the process exit code externally.
+- Win64 uses native checkbox state and command messages. Capture factories are local to the capture operation; no cached interface outlives WinRT shutdown.
 
 ## Version 2.10 — MCP activity and file changes
 
@@ -346,7 +352,7 @@ Rolling reads `rolling-2`. Stable 2.6 advances `stable-2` and is GitHub's Latest
 numbered release. The independent 2.x Rolling package is 2.4.9805.29111;
 legacy 1.x assets and the legacy `rolling` endpoint stay unchanged. The direct versioned
 release links to the full bundle ZIP, named
-`TMILitePlusBundle-2.10.G.T-Win64.zip`. The old single-EXE package recognizer does
+`TMILitePlusBundle-2.11.G.T-Win64.zip`. The old single-EXE package recognizer does
 not accept this bundle. The 2.x extractor stages all four matching EXEs and
 the package's approved runtime/documentation files; personal INI is excluded.
 Fixture validation of extraction/staging is distinct from a live network update.

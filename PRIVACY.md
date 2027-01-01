@@ -1,7 +1,7 @@
 # TMI Lite+ Privacy Notice
 
-Version 2.10  
-Last updated: 23 December 2026
+Version 2.11  
+Last updated: 1 January 2027
 
 ## Summary
 

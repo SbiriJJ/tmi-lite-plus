@@ -1,7 +1,7 @@
 # TMI Lite+ for AI agents — User Guide
 
-Version 2.10  
-Stable build: 2.10.9853.24730 — 23 December 2026
+Version 2.11  
+Stable build: 2.11.9862.32917 — 1 January 2027
 2.x Rolling build: 2.7.9832.23393 — 2 December 2026  
 Codex CLI used for development: 0.180.0
 
@@ -15,7 +15,7 @@ the user's discretion and risk. Read the supplied EULA and notices.
 Extract the complete Win64 package into a writable directory. Keep
 `TMILitePlus.exe`, `TMIHost.exe`, `TMIDesktop.exe`,
 `TMIMaintenance.exe`, documentation and viewer assets together.
-All four executables must be from the same bundle. Version 2.10 uses local IPC
+All four executables must be from the same bundle. Version 2.11 uses local IPC
 protocol 18; update the runtime executables together, not one binary at a time.
 Start `TMILitePlus.exe`; it starts/connects to the resident host as needed.
 Accept the versioned EULA when requested. Acceptance stores its version and
@@ -104,6 +104,17 @@ settings before sending again.
 **Duplicate (fork)** retains the source project independently of the chosen
 working directory and requires an initial prompt. Rename and project assignment
 are server-backed operations. Named project creation is explicit.
+
+If a new project's directory already belongs to one or more known projects,
+choose one of those projects or **Create another project**. The directory
+you chose stays the same. An ID suffix distinguishes projects that share
+a name. TMI checks Codex's confirmation before continuing; if a new thread's
+project cannot be confirmed, the first prompt is retained.
+
+**Open in ChatGPT desktop** opens the selected conversation using the
+registered Codex link. It does not import projects into the desktop app
+or change the working directory. Close the thread in TMI before working
+on the same project in another app.
 
 List commands keep the ID of the row right-clicked, including while a menu or
 dialog is open and the list is reordered. Pin, Rename and Assign to project are
@@ -1283,7 +1294,7 @@ Rolling check frequency. TMI offers only the newest eligible bundle when its
 build number is higher than the installed one. A missing rolling build does
 not prevent a stable update. Checks run in the background; installation still
 requires confirmation. The legacy 1.x updater remains separate. The
-[stable 2.10 release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.10)
+[stable 2.11 release](https://github.com/SbiriJJ/tmi-lite-plus/releases/tag/v2.11)
 provides the full bundle for initial installation.
 
 Downloaded 2.x bundles stage the four
